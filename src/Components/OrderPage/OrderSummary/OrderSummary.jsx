@@ -3,19 +3,26 @@ import OrderPending from "./OrderPending";
 import OrderReport from "./OrderReport";
 
 
-const OrderSummary = () => {
+const OrderSummary = ({ addFood, totalOrder }) => {
     return (
 
         <>
             <div>
-                <OrderPending></OrderPending>
+                <OrderPending
+                    totalOrder={totalOrder}
+                ></OrderPending>
             </div>
 
             <div className="">
 
                 <div>
                     <OrderFilter></OrderFilter>
-                    <OrderReport></OrderReport>
+
+                    <OrderReport
+                        addFood={addFood}
+
+
+                    ></OrderReport>
                 </div>
             </div>
         </>

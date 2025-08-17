@@ -1,13 +1,18 @@
 
+import { useState } from 'react';
 import CreateOrder from "./CreateOrder";
 
 
+const OrderPlace = ({ foods, handleOrder, placeOrder }) => {
 
+    const [name, setName] = useState("")
 
-const OrderPlace = ({ foods }) => {
+    const handleName = e => {
+        setName(e.target.value)
 
+        console.log(name);
 
-
+    };
 
     return (
         <>
@@ -16,9 +21,12 @@ const OrderPlace = ({ foods }) => {
             </div>
 
             <div className="mb-4">
+
                 <label className="block text-xl font-medium mb-2">Customer Name :</label>
-                <input type="text"
+                <input type="text" name="name" onChange={handleName} required
                     className="w-full border bg-gray-500 bg-opacity-50 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-300" />
+
+
             </div>
             <div className="mb-4">
                 <label className="block text-sm font-medium mb-2">Choose Items</label>
@@ -36,29 +44,51 @@ const OrderPlace = ({ foods }) => {
                                         <p className="text-xl  text-gray-400"> {food.price} </p>
                                     </div>
                                 </div>
-                                <button
+                                <button onClick={() => handleOrder(food, name)}
                                     className="w-8 h-8 text-red-800 text-2xl font-medium text-center bg-gray-800 hover:bg-primary rounded-full flex items-center justify-center transition-colors duration-300">
                                     +
                                 </button>
+
                             </div>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                         ))
+
+
+
                     }
 
-                    <button
-                        className="w-full btn bg-red-600 hover:bg-opacity-90 text-white font-medium py-3 rounded-full transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1">
-                        Place Order : 0
-                    </button>
+
+                    <div />
+
+
 
                 </div>
+                <button className="w-full btn bg-red-600 hover:bg-opacity-90 text-white font-medium py-3 rounded-full transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1">
+                    Place Order: {placeOrder}</button>
+
             </div >
-
-
 
         </>
 
-    );
+    )
 };
 
 export default OrderPlace;
