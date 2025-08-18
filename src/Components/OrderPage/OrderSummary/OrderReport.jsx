@@ -1,6 +1,6 @@
 
 
-const OrderReport = ({ addFood, }) => {
+const OrderReport = ({ addFood, handleDeliver, handleDelete }) => {
 
 
 
@@ -28,12 +28,15 @@ const OrderReport = ({ addFood, }) => {
                                     <td className="py-3"> {order.CustomerName} </td>
                                     <td className="py-3"> {order.item}  </td>
                                     <td className="py-3"> {order.price} </td>
-                                    <td className="py-3"><span className="text-red-500">PENDING</span></td>
+                                    <td className="py-3"><span className={`p-2 font-bold ${order.status === "Pending"
+                                        ? "text-red-400"
+                                        : "text-green-400"
+                                        }`}>{order.status}</span></td>
                                     <td className="py-3">
-                                        <button
+                                        <button onClick={() => handleDelete(order.id)}
                                             className="bg-gray-800 hover:bg-red-600 text-xs px-3 py-1 rounded-full mr-1 transition-colors duration-300">Delete</button>
-                                        <button
-                                            className="bg-gray-800 hover:bg-green-600 text-xs px-3 py-1 rounded-full transition-colors duration-300">DELIVER</button>
+                                        <button onClick={() => handleDeliver(order.id)}
+                                            className={order.status === "Pending" ? "bg-gray-800 hover:bg-green-600 text-xs px-3 py-1 rounded-full transition-colors duration-300" : "hidden"} > DELIVER </button>
                                     </td>
                                 </tr>
                             ))
@@ -57,7 +60,7 @@ const OrderReport = ({ addFood, }) => {
                     </tbody>
                 </table>
             </div>
-        </div>
+        </div >
     );
 };
 

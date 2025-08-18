@@ -1,6 +1,6 @@
 
 
-const OrderPending = ({ totalOrder }) => {
+const OrderPending = ({ totalOrder, delivered, pending }) => {
     return (
         <div >
             <h2 className="text-xl font-bold mb-4">Order Summary</h2>
@@ -16,7 +16,7 @@ const OrderPending = ({ totalOrder }) => {
 
                 {/* <!-- Pending Orders --> */}
                 <div className="bg-gray-700 rounded-lg p-4 relative overflow-hidden">
-                    <div className="text-5xl font-bold text-red-500 mb-2">7</div>
+                    <div className="text-5xl font-bold text-red-500 mb-2">{pending}</div>
                     <div
                         className="bg-red-800 bg-opacity-50 text-red-200 text-xs font-medium px-3 py-1 rounded-full inline-block">
                         Pending
@@ -25,7 +25,7 @@ const OrderPending = ({ totalOrder }) => {
 
                 {/* <!-- Delivered Orders --> */}
                 <div className="bg-gray-700 rounded-lg p-4 relative overflow-hidden">
-                    <div className="text-5xl font-bold text-green-500 mb-2">1</div>
+                    <div className="text-5xl font-bold text-green-500 mb-2">{delivered}</div>
                     <div
                         className="bg-green-800 bg-opacity-50 text-green-200 text-xs font-medium px-3 py-1 rounded-full inline-block">
                         Delivered

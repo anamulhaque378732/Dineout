@@ -3,10 +3,6 @@ import chicken from "../../assets/chicken.svg";
 import hamburger from "../../assets/hamburger.svg";
 import pizza from "../../assets/pizza.svg";
 import submarine from "../../assets/submarine.svg";
-
-
-
-
 import OrderPlace from "./OrderPlace/OrderPlace";
 import OrderSummary from "./OrderSummary/OrderSummary";
 
@@ -49,30 +45,52 @@ const OrderPage = () => {
 
     const [placeOrder, setPlaceOrder] = useState(0);
 
-    const [item, setItem] = useState();
+    const [item, setItem] = useState(0);
 
     //const [toggle, setToggle] = useState(true);
     const [addFood, setAddFood] = useState([]);
 
-
+    // set item
     const handleOrder = (food, name) => {
-
         setPlaceOrder(placeOrder + food.price);
-        // const { id, price } = food;
-
         setItem(item + 1);
-        // setToggle(false);
         const obj = {
             id: crypto.randomUUID(),
             CustomerName: name,
             item: item + 1,
-            price: food.price
-        }
+            price: food.price,
+            status: "Pending"
+        };
         setAddFood([...addFood, obj])
     };
 
-    const totalOrder = addFood.length;
+    // delete item
+    const handleDelete = (id) => {
+        setAddFood(addFood.filter((order) => order.id !== id))
+    };
 
+    // deliver item
+    const handleDeliver = (id) => {
+        setAddFood(
+            addFood.map((order) => order.id === id ? { ...order, status: "Delivered" } : order
+            )
+        )
+    };
+
+    //  filter food
+    const handleFilter = (option) => {
+        console.log(option)
+        if (option === "All") {
+            setAddFood(addFood)
+        } else {
+            const filtered = addFood.filter((order) => order.status === option)
+            setAddFood(filtered)
+        }
+    };
+    // order Summary
+    const totalOrder = addFood.length;
+    const pending = addFood.filter((order) => order.status === "Pending").length
+    const delivered = addFood.filter((order) => order.status === "Delivered").length
 
     return (
         <div className="grid gap-10 mt-10 grid-cols-3">
@@ -85,11 +103,18 @@ const OrderPage = () => {
                 ></OrderPlace>
             </div>
             <div className="col-span-2">
+
                 <OrderSummary
+
                     totalOrder={totalOrder}
                     addFood={addFood}
-
+                    handleDeliver={handleDeliver}
+                    delivered={delivered}
+                    pending={pending}
+                    handleDelete={handleDelete}
+                    handleFilter={handleFilter}
                 ></OrderSummary>
+
             </div>
         </div>
     );

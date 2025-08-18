@@ -1,6 +1,6 @@
 import { CiFilter } from "react-icons/ci";
 
-const OrderFilter = () => {
+const OrderFilter = ({ handleFilter }) => {
     return (
         <div className=" flex gap-4 mt-4 mb-4 justify-between items-center">
             <div>
@@ -8,11 +8,14 @@ const OrderFilter = () => {
             </div>
             <div className="flex">
                 <CiFilter className="text-3xl"></CiFilter>
-                <select className="appearance-none text-white px-2 bg-zinc-900 accent-orange-600 border-none outline-none rounded-sm">
-                    <option>All</option>
-                    <option>Pending</option>
-                    <option>Delivered</option>
+
+                <select
+                    onChange={(e) => handleFilter(e.target.value)}>
+                    <option value="All">All</option>
+                    <option value="Pending" >Pending</option>
+                    <option value="Delivered" >Delivered</option>
                 </select>
+
             </div>
 
         </div>

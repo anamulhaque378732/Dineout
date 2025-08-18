@@ -9,9 +9,6 @@ const OrderPlace = ({ foods, handleOrder, placeOrder }) => {
 
     const handleName = e => {
         setName(e.target.value)
-
-        console.log(name);
-
     };
 
     return (
