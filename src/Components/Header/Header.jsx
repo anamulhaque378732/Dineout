@@ -1,5 +1,5 @@
 import logo from "../../assets/logo.svg";
-import user_icon from "../../assets/user-icon.svg";
+
 const Header = () => {
   return (
     <div className="">
@@ -13,7 +13,9 @@ const Header = () => {
           </h1>
         </div>
         <div className="flex items-center">
-          <img src={user_icon} className="h-10" />
+          <button className="btn  bg-amber-500 px-2 py-1 rounded-xl">
+            Login
+          </button>
         </div>
       </nav>
     </div>
